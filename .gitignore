@@ -1,0 +1,16 @@
+.gradle/
+build/
+app/build/
+local.properties
+*.apk
+*.aab
+*.jks
+*.keystore
+*.properties
+!*.properties.example
+app/libs/*.aar
+app/src/main/assets/kws/*.onnx
+app/src/main/assets/kws/tokens.txt
+.idea/
+.DS_Store
+Thumbs.db

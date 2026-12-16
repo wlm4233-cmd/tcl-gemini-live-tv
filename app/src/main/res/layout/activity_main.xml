@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="88dp"
+    android:background="@android:color/transparent">
+
+    <!-- Full-width borderless ethereal aurora wave mist (deepest in center, transparent at edges & top) -->
+    <local.tcl.geminilive.BottomAuroraWaveView
+        android:id="@+id/auroraWaveView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Foreground single-row content floating cleanly over the aurora mist -->
+    <LinearLayout
+        android:id="@+id/layoutVoice"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="40dp"
+        android:paddingEnd="32dp"
+        android:paddingTop="14dp">
+
+        <TextView
+            android:id="@+id/tvStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="小谷同学"
+            android:textColor="#9CEBFF"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:shadowColor="#CC000000"
+            android:shadowDx="0"
+            android:shadowDy="1"
+            android:shadowRadius="4"
+            android:singleLine="true"
+            android:layout_marginEnd="14dp" />
+
+        <TextView
+            android:id="@+id/tvTranscript"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:singleLine="true"
+            android:ellipsize="start"
+            android:text="正在连接…"
+            android:textColor="#F5F8FF"
+            android:textSize="19sp"
+            android:shadowColor="#CC000000"
+            android:shadowDx="0"
+            android:shadowDy="1"
+            android:shadowRadius="5"
+            android:layout_marginEnd="16dp" />
+
+        <!-- Ultra-compact subtle mini pills -->
+        <Button
+            android:id="@+id/btnInterrupt"
+            android:layout_width="wrap_content"
+            android:layout_height="28dp"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:paddingStart="11dp"
+            android:paddingEnd="11dp"
+            android:paddingTop="0dp"
+            android:paddingBottom="0dp"
+            android:layout_marginEnd="7dp"
+            android:background="@drawable/bg_tv_pill_subtle"
+            android:text="打断"
+            android:textColor="#D8E6FF"
+            android:textSize="12sp"
+            android:focusable="true"
+            android:focusableInTouchMode="false" />
+
+        <Button
+            android:id="@+id/btnMute"
+            android:layout_width="wrap_content"
+            android:layout_height="28dp"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:paddingStart="11dp"
+            android:paddingEnd="11dp"
+            android:paddingTop="0dp"
+            android:paddingBottom="0dp"
+            android:layout_marginEnd="7dp"
+            android:background="@drawable/bg_tv_pill_subtle"
+            android:text="静音"
+            android:textColor="#D8E6FF"
+            android:textSize="12sp"
+            android:focusable="true"
+            android:focusableInTouchMode="false" />
+
+        <Button
+            android:id="@+id/btnWakeToggle"
+            android:layout_width="wrap_content"
+            android:layout_height="28dp"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:paddingStart="11dp"
+            android:paddingEnd="11dp"
+            android:paddingTop="0dp"
+            android:paddingBottom="0dp"
+            android:layout_marginEnd="7dp"
+            android:background="@drawable/bg_tv_pill_subtle"
+            android:text="唤醒:开"
+            android:textColor="#9CFFC7"
+            android:textSize="12sp"
+            android:focusable="true"
+            android:focusableInTouchMode="false" />
+
+        <Button
+            android:id="@+id/btnEnd"
+            android:layout_width="wrap_content"
+            android:layout_height="28dp"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:paddingStart="11dp"
+            android:paddingEnd="11dp"
+            android:paddingTop="0dp"
+            android:paddingBottom="0dp"
+            android:background="@drawable/bg_tv_pill_subtle"
+            android:text="退出"
+            android:textColor="#FFB3BA"
+            android:textSize="12sp"
+            android:focusable="true"
+            android:focusableInTouchMode="false" />
+    </LinearLayout>
+
+    <!-- Compact Story Player Single-Row Bar -->
+    <LinearLayout
+        android:id="@+id/layoutPlayer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="40dp"
+        android:paddingEnd="32dp"
+        android:paddingTop="14dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/tvTrackTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:singleLine="true"
+            android:ellipsize="end"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:shadowColor="#CC000000"
+            android:shadowRadius="4"
+            android:layout_marginEnd="14dp" />
+
+        <TextView
+            android:id="@+id/tvTrackTime"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="00:00 / 00:00"
+            android:textColor="#B8CBF0"
+            android:textSize="14sp"
+            android:layout_marginEnd="14dp" />
+
+        <Button
+            android:id="@+id/btnPrev"
+            android:layout_width="wrap_content"
+            android:layout_height="28dp"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:paddingTop="0dp"
+            android:paddingBottom="0dp"
+            android:layout_marginEnd="6dp"
+            android:background="@drawable/bg_tv_pill_subtle"
+            android:text="上一集"
+            android:textColor="#D8E6FF"
+            android:textSize="12sp"
+            android:focusable="true" />
+
+        <Button
+            android:id="@+id/btnPlayPause"
+            android:layout_width="wrap_content"
+            android:layout_height="28dp"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:paddingTop="0dp"
+            android:paddingBottom="0dp"
+            android:layout_marginEnd="6dp"
+            android:background="@drawable/bg_tv_pill_subtle"
+            android:text="暂停"
+            android:textColor="#9CEBFF"
+            android:textSize="12sp"
+            android:focusable="true" />
+
+        <Button
+            android:id="@+id/btnNext"
+            android:layout_width="wrap_content"
+            android:layout_height="28dp"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:paddingTop="0dp"
+            android:paddingBottom="0dp"
+            android:layout_marginEnd="6dp"
+            android:background="@drawable/bg_tv_pill_subtle"
+            android:text="下一集"
+            android:textColor="#D8E6FF"
+            android:textSize="12sp"
+            android:focusable="true" />
+
+        <Button
+            android:id="@+id/btnBackVoice"
+            android:layout_width="wrap_content"
+            android:layout_height="28dp"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:paddingTop="0dp"
+            android:paddingBottom="0dp"
+            android:background="@drawable/bg_tv_pill_subtle"
+            android:text="语音"
+            android:textColor="#9CFFC7"
+            android:textSize="12sp"
+            android:focusable="true" />
+    </LinearLayout>
+</FrameLayout>

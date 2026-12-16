@@ -1,0 +1,18 @@
+# Copy this file to the TV app private directory:
+# /data/data/local.tcl.geminilive/files/gemini_config.properties
+# (Never commit real API keys or proxy credentials to Git!)
+
+api_key=YOUR_GEMINI_API_KEY
+model=gemini-4-live
+voice=Aoede
+
+# Optional HTTP proxy used ONLY inside this app's OkHttp WebSocket client
+# (Never modifies TV system Wi-Fi or global proxy settings)
+proxy_host=192.168.1.2
+proxy_port=7890
+proxy_user=
+proxy_pass=
+
+# Optional LAN bridge services (accessed directly with Proxy.NO_PROXY)
+bridge_url=http://192.168.1.100:8096
+mijia_bridge_url=http://192.168.1.100:8097

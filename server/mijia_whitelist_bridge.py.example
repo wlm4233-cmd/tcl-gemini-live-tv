@@ -1,0 +1,81 @@
+#!/usr/bin/env python3
+"""
+Example LAN-only Mijia Whitelist Switch Bridge (Direct MIoT, bypasses XiaoAi speaker).
+Only devices explicitly listed in CHANNELS can be controlled or queried.
+"""
+import json
+import logging
+import os
+from aiohttp import web, ClientSession
+from miservice import MiAccount, MiIOService
+
+logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+log = logging.getLogger("tcl-mijia-bridge")
+
+BIND_HOST = os.getenv("MIJIA_BIND_HOST", "0.0.0.0")
+BIND_PORT = int(os.getenv("MIJIA_BIND_PORT", "8097"))
+MI_TOKEN_PATH = os.getenv("MI_TOKEN_PATH", "/path/to/xiaomusic/config/.mi.token")
+MI_ACCOUNT = os.getenv("MI_ACCOUNT", "")
+
+# Replace YOUR_*_DID with your actual Mijia device IDs (strict whitelist)
+CHANNELS = {
+    "大灯":   {"room": "客厅", "did": "YOUR_LIVING_ROOM_SWITCH_DID", "siid": 2, "piid": 1},
+    "中灯":   {"room": "客厅", "did": "YOUR_LIVING_ROOM_SWITCH_DID", "siid": 3, "piid": 1},
+    "小灯":   {"room": "客厅", "did": "YOUR_LIVING_ROOM_SWITCH_DID", "siid": 4, "piid": 1},
+    "1号灯":  {"room": "厨房", "did": "YOUR_KITCHEN_SWITCH_DID",     "siid": 2, "piid": 1},
+    "2号灯":  {"room": "厨房", "did": "YOUR_KITCHEN_SWITCH_DID",     "siid": 3, "piid": 1},
+    "排气扇": {"room": "厨房", "did": "YOUR_KITCHEN_SWITCH_DID",     "siid": 4, "piid": 1},
+}
+
+GROUPS = {
+    "客厅灯": ["大灯", "中灯", "小灯"],
+    "厨房灯": ["1号灯", "2号灯"],
+    "全部灯": ["大灯", "中灯", "小灯", "1号灯", "2号灯"],
+}
+
+def resolve_targets(raw: str):
+    s = (raw or "").strip().lower().replace(" ", "")
+    for g, members in GROUPS.items():
+        if g in s:
+            return members
+    return [name for name in CHANNELS if name in s]
+
+async def get_miio_service(session: ClientSession) -> MiIOService:
+    acc = MiAccount(session, MI_ACCOUNT, "", MI_TOKEN_PATH)
+    return MiIOService(acc)
+
+async def handle_control(request):
+    body = await request.json()
+    target_raw = str(body.get("target", "") or "").strip()
+    action = str(body.get("action", "") or "").strip().lower()
+    names = resolve_targets(target_raw)
+    if not names and action != "status":
+        return web.json_response({"result": f"未在白名单中找到「{target_raw}」。"})
+
+    async with ClientSession() as session:
+        svc = await get_miio_service(session)
+        if action == "status":
+            lines = []
+            for name, ch in CHANNELS.items():
+                vals = await svc.miot_get_props(ch["did"], [(ch["siid"], ch["piid"])])
+                if vals and vals[0]:
+                    lines.append(f"{ch['room']}{name}")
+            txt = "目前开着的有：" + "、".join(lines) if lines else "白名单开关目前都处于关闭状态。"
+            return web.json_response({"result": txt})
+
+        val = action in ("on", "open", "true", "1", "开", "打开")
+        by_did = {}
+        for name in names:
+            ch = CHANNELS[name]
+            by_did.setdefault(ch["did"], []).append((ch["siid"], ch["piid"], val))
+        for did, props in by_did.items():
+            await svc.miot_set_props(did, props)
+        act_cn = "打开" if val else "关闭"
+        desc = "、".join(f"{CHANNELS[n]['room']}{n}" for n in names)
+        return web.json_response({"ok": True, "result": f"已为你{act_cn}{desc}。"})
+
+app = web.Application()
+app.router.add_post("/api/home/control", handle_control)
+
+if __name__ == "__main__":
+    web.run_app(app, host=BIND_HOST, port=BIND_PORT)
